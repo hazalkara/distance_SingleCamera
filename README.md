@@ -1,39 +1,26 @@
-# CSI Kamera ile Mesafe ve Nesne Tespiti
+# Tek Kamera ile Mesafe Ölçümü
 
-Bu Python uygulaması, kamera görüntüsünden nesnelerin gerçek dünyadaki mesafelerini hesaplamak ve kırmızı nesneleri tespit etmek için kullanılır. Aşağıda, uygulamanın önemli bölümleri ve nasıl kullanılacağı açıklanmıştır.
+Kamera görüntüsündeki kırmızı nesneyi (domates) HSV renk maskesiyle tespit eder ve benzer üçgenler yöntemiyle nesneye olan mesafeyi hesaplar.
+
+## Yöntem
+
+1. Bilinen mesafede (22 cm) çekilmiş referans görüntüde kırmızı nesnenin piksel genişliği bulunur ve odak uzunluğu hesaplanır:
+   `odak = (piksel_genişlik × bilinen_mesafe) / gerçek_genişlik`
+2. Canlı görüntüde aynı nesnenin piksel genişliğinden mesafe bulunur:
+   `mesafe = (gerçek_genişlik × odak) / piksel_genişlik`
+
+Kırmızı için HSV aralığı: `[161, 155, 84]` – `[179, 255, 255]`.
+
+## Dosyalar
+
+- `mesafe_olcumu.py` — Ana program: odak uzunluğunu bulur, kameradan mesafeyi ölçer.
+- `kirmizi_tespit.py` — En büyük kırmızı nesneyi bulan ortak fonksiyon.
+- `referans_domates.jpg` — Odak uzunluğu için referans görüntü.
 
 ## Gereksinimler
-
-Bu projeyi çalıştırmak için aşağıdaki Python kütüphanelerine ihtiyacınız vardır:
-
-- OpenCV (`cv2`)
-- NumPy
-
-Bu kütüphaneleri yüklemek için şu komutları kullanabilirsiniz:
 
 ```bash
 pip install opencv-python numpy
 ```
 
-## Mesafe ve Odak Uzunluğu Hesaplama
-Kod, kameradan nesneye olan bilinen mesafeyi (Known_distance) ve nesnenin gerçek dünyadaki genişliğini (Known_width) kullanarak odak uzunluğunu (Focal_Length_Finder) hesaplar.
-
-```bash
-Focal_length_found = Focal_Length_Finder(Known_distance, Known_width, width)
-```
-## Kırmızı Nesne Tespiti
-Kod, belirli bir renk aralığına karşılık gelen nesneleri tespit etmek için kamera görüntüsünü kullanır. Bu örnekte, kırmızı renge odaklanılmıştır.
-```bash
-# Kırmızı rengi belirlemek için HSV aralığı
-low_red = np.array([161, 155, 84])
-high_red = np.array([179, 255, 255])
-
-red_mask = cv2.inRange(hsv_frame, low_red, high_red)
-```
-## Gerçek Dünyadaki Mesafe Hesaplama
-Kırmızı bir nesne tespit edildiğinde, nesnenin genişliği (width_frame) hesaplanır ve odak uzunluğu kullanılarak nesnenin gerçek dünyadaki mesafesi (Distance) hesaplanır.
-```bash
-Focal_length_found = Focal_Length_Finder(Known_distance, Known_width, width)
-```
-## Uygulamayı Çalıştırma
-Uygulamayı çalıştırmak için kamera cihazınıza erişim sağladığınızdan emin olun ve 'meafebir.py' dosyasını çalıştırın. Kamera görüntüsü üzerinde kırmızı bir nesne bulunmalıdır. Bu nesne, gerçek dünyadaki mesafesi ekranda görüntülenecektir.
+Çalıştırmak için: `python mesafe_olcumu.py` (çıkmak için `q`).
